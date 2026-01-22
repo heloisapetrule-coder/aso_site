@@ -1,0 +1,77 @@
+<link rel="stylesheet" href="/static/style.css">
+
+<div class="container">
+<h1>Novo ASO</h1>
+
+<form method="post">
+
+<label>Nome da Clínica / Empresa</label>
+<input name="clinica" required>
+
+<label>Nome do Trabalhador</label>
+<input name="nome" required>
+
+<label>RG</label>
+<input name="rg">
+
+<label>CPF</label>
+<input name="cpf">
+
+<label>Função</label>
+<input name="funcao">
+
+<label>Tipo de ASO</label>
+<select name="tipo">
+  <option>Admissional</option>
+  <option>Demissional</option>
+  <option>Periódico</option>
+  <option>Retorno ao Trabalho</option>
+  <option>Mudança de Função</option>
+</select>
+
+<label>Aptidão</label>
+<select name="aptidao">
+  <option>APTO</option>
+  <option>INAPTO</option>
+</select>
+
+<hr>
+
+<label>Exames</label>
+<div id="exames"></div>
+<button type="button" class="add-btn" onclick="addCampo('exames')">+ Exame</button>
+
+<label>Riscos</label>
+<div id="riscos"></div>
+<button type="button" class="add-btn" onclick="addCampo('riscos')">+ Risco</button>
+
+<label>NRs</label>
+<div id="nrs"></div>
+<button type="button" class="add-btn" onclick="addCampo('nrs')">+ NR</button>
+
+<br><br>
+<button class="submit-btn" type="submit">Gerar PDF</button>
+
+</form>
+</div>
+
+<script>
+function addCampo(id) {
+  const div = document.getElementById(id);
+  const box = document.createElement("div");
+  box.className = "field-group";
+
+  const input = document.createElement("input");
+  input.name = id;
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.innerText = "✖";
+  btn.className = "remove-btn";
+  btn.onclick = () => box.remove();
+
+  box.appendChild(input);
+  box.appendChild(btn);
+  div.appendChild(box);
+}
+</script>

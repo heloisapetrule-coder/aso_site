@@ -1,0 +1,23 @@
+<link rel="stylesheet" href="/static/style.css">
+
+<div class="container">
+<h1>Histórico de ASOs</h1>
+
+<a href="/novo-aso"><button class="add-btn">+ Novo ASO</button></a>
+
+<table border="1" width="100%" cellpadding="5">
+<tr>
+  <th>ID</th>
+  <th>Trabalhador</th>
+  <th>Clínica</th>
+</tr>
+
+{% for aso in asos %}
+<tr>
+  <td>{{ aso.id }}</td>
+  <td>{{ aso.nome[0] }}</td>
+  <td>{{ aso.clinica[0] }}</td>
+</tr>
+{% endfor %}
+</table>
+</div>
